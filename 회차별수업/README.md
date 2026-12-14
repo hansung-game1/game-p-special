@@ -35,7 +35,7 @@
 
 ### 과제 제출
 
-- 제출처: 네이버 카페 - **[cafe.naver.com/hglab](https://cafe.naver.com/hglab)**
+- 제출처: 네이버 카페 - **[cafe.naver.com/hsugame](https://cafe.naver.com/hsugame)** 의 **26 겨울특강** 게시판
 - 제목 형식: `겨울특강_02회_123456홍길동` (회차는 두 자리, 학번+이름 붙여쓰기)
 - 마감: 다음 수업 전까지
 - **카페 업로드와 GitHub Push 둘 다** 해야 제출입니다 ([05. 제출 가이드](../기본설명/05_제출_가이드.md))
