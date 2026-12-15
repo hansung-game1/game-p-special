@@ -350,6 +350,26 @@ Tools > Class Template > Sync Player & HUD From ActionTest
 >
 > **`CloseHitArea`를 지우면 팝업을 닫을 수 없습니다.**
 
+### ★ 닫기 버튼 - 가장 많이 놓치는 곳
+
+**플레이하는 사람에게 「팝업이 안 닫힌다」는 게임이 고장 난 것과 같습니다.** 2학년 게임프로젝트 수업에서 팝업 그림을 직접 그린 학생 4명 중 1명꼴로 여기서 실수했습니다. 두 가지를 꼭 지키세요.
+
+1. **팝업 그림에 `✕`를 반드시 그려 넣습니다.**
+   - `CloseHitArea`는 **투명**합니다. 그림에 `✕`가 없으면 닫기 버튼이 **아예 안 보입니다.** 빈 곳을 누르면 닫히기는 하지만, 플레이하는 사람은 그 사실을 모릅니다.
+   - 4회에 그리는 팝업 그림 3장(`popup_controls` · `popup_settings` · `popup_credits`) 모두에 그립니다.
+2. **`CloseHitArea`는 화면마다 따로 있습니다. 타이틀에서 옮겼으면 일시정지 쪽도 옮깁니다.**
+   - 팝업 **그림**은 타이틀과 일시정지가 같이 쓰지만, **눌리는 영역**(`CloseHitArea`)은 타이틀 씬과 스테이지 씬에 하나씩 따로 있습니다.
+   - 타이틀에서만 옮기면 **게임 중 ESC로 연 팝업에서는 `✕`를 눌러도 안 닫힙니다.** 가장 흔한 실수입니다.
+   - 일시정지 쪽은 **`ActionTest` 씬에서** 옮기고 `Tools > Class Template > Sync Player & HUD From ActionTest`를 실행하세요. `BackgroundTest` · `Stage2` · `Stage3` 에 한 번에 들어갑니다.
+   - 스테이지 씬에서 직접 옮기면, 나중에 Sync를 실행할 때 `ActionTest` 값으로 **되돌아갑니다.**
+   - 값은 **타이틀 씬의 같은 팝업의 `CloseHitArea`와 같은 `Pos X` / `Pos Y`** 를 넣으면 됩니다. 조작설명은 `ControlsPopup`, 설정은 `SettingsPopup` 끼리 맞춥니다.
+
+**확인**: Play → 타이틀에서 팝업 3개의 `✕`를 눌러 보고, 게임 중 `Esc` → 조작설명 · 설정의 `✕`도 눌러 봅니다. **`✕` 그림 가운데를 눌러서** 닫혀야 합니다.
+
+> **2학년 수업 점검 사례** - [팝업 닫기 버튼 점검 그림 (Google Drive)](https://drive.google.com/drive/folders/1WSgzHOV7PdJnivVJbQcOLblF_7wRHWr1)
+>
+> 빨간 네모가 실제로 눌리는 `CloseHitArea`입니다. **`✕` 그림이 없는 경우**와, **타이틀은 맞는데 일시정지에서 어긋난 경우**를 볼 수 있습니다.
+
 ### `SettingsPopup` - 볼륨 설정
 
 ![SettingsPopup을 켠 상태 - BgmSlider와 SfxSlider, SaveButton](images/W06_insp_settingspopup.png)
@@ -411,6 +431,8 @@ Tools > Class Template > Sync Player & HUD From ActionTest
 | HP가 깎일 때 **칸 간격이 들쭉날쭉** | `Dot On`과 `Dot Off` 그림 크기가 다름 |
 | **일시정지가 아예 안 됨** | `PauseMenuController` 오브젝트의 체크가 꺼짐 |
 | 팝업이 열렸는데 **뒤 버튼이 눌림** | `Popup Modal Blocker` 연결이 빔 |
+| 팝업에 **닫기 버튼이 안 보임** (빈 곳을 누르면 닫힘) | 팝업 그림에 `✕`를 안 그림 → [6-2](#-닫기-버튼---가장-많이-놓치는-곳) |
+| 타이틀 팝업은 닫히는데 **일시정지 팝업은 `✕`를 눌러도 안 닫힘** | 타이틀의 `CloseHitArea`만 옮김 → `ActionTest`에서 옮기고 Sync ([6-2](#-닫기-버튼---가장-많이-놓치는-곳)) |
 | 버튼을 눌러도 **아무 일도 안 일어남** | `On Click` 연결이 지워짐 → 도구로 다시 만드는 게 빠릅니다 |
 | 클리어했는데 **다음 화면으로 안 넘어감** | `Next Scene Name`이 잘못 골라져 있음 |
 | `BackgroundTest`에서 맞춘 **HUD 위치가 원래대로 돌아감** | `Sync Player & HUD From ActionTest`가 **`ActionTest` 기준으로 덮어쓴 것.** HUD는 `ActionTest`에서만 고치세요 |
