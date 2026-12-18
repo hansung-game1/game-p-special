@@ -37,7 +37,7 @@
 
 Unity 프로젝트의 실제 내용은 전부 `Assets/_Project` 아래, 앞자리 숫자 순서로 정리되어 있습니다.
 
-![Assets/_Project 폴더 - 00_Scenes부터 10_Builds까지](images/02_folder_project.png)
+![Assets/_Project 폴더 - 00_Scenes부터 09_Editor까지](images/02_folder_project.png)
 
 ```text
 Assets/_Project
@@ -56,8 +56,7 @@ Assets/_Project
  │   └─ SFX               ★ 효과음 - 학생이 실제로 파일을 넣는 곳
  ├─ 07_Materials   렌더링용 머티리얼 - 건드리지 않음
  ├─ 08_Settings    프로젝트 설정 자산 - 건드리지 않음
- ├─ 09_Editor      `Tools > Class Template` 메뉴 도구들의 코드 - 건드리지 않음
- └─ 10_Builds      쓰지 않음 - 빌드는 프로젝트 폴더 밖에 저장합니다 (6회)
+ └─ 09_Editor      `Tools > Class Template` 메뉴 도구들의 코드 - 건드리지 않음
 ```
 
 > 폴더 옆에 하나씩 붙어 있는 **`.meta` 파일**은 Unity가 폴더·파일마다 자동으로 만드는 관리 파일입니다. 지우거나 이름을 바꾸면 연결이 끊어지니 그냥 두세요 ([03_학생_리소스_제작규격](03_학생_리소스_제작규격.md)에서도 같은 안내가 나옵니다).
